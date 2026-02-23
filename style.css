@@ -1,0 +1,143 @@
+﻿:root {
+  --bg1: #0f172a;
+  --bg2: #111827;
+  --accent: #f59e0b;
+  --ok: #10b981;
+  --bad: #ef4444;
+  --tile: #1f2937;
+  --tile-on: #334155;
+  --text: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #1e293b, var(--bg1) 45%, var(--bg2));
+  color: var(--text);
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", sans-serif;
+}
+
+.app {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+h1 {
+  margin-bottom: 6px;
+  letter-spacing: 0.04em;
+}
+
+.subtitle {
+  margin-top: 0;
+  opacity: 0.9;
+}
+
+.hud {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 14px 0 16px;
+}
+
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #111;
+  cursor: pointer;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(52px, 1fr));
+  gap: 10px;
+  max-width: 420px;
+}
+
+.tile {
+  height: 64px;
+  border-radius: 10px;
+  position: relative;
+  background: var(--tile);
+  border: 2px solid #374151;
+  transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.tile.rotating {
+  transform: rotate(90deg);
+}
+
+.tile.powered {
+  background: var(--tile-on);
+  border-color: #60a5fa;
+}
+
+.tile.unstable {
+  border-color: #dc2626;
+}
+
+.tile.source {
+  border-color: #22c55e;
+}
+
+.tile.core {
+  border-color: #f59e0b;
+}
+
+.tile::before,
+.tile::after,
+.tile .center {
+  content: "";
+  position: absolute;
+  background: #9ca3af;
+}
+
+.tile.powered::before,
+.tile.powered::after,
+.tile.powered .center {
+  background: #f8fafc;
+}
+
+.message {
+  min-height: 28px;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.message.win {
+  color: var(--ok);
+}
+
+.message.lose {
+  color: var(--bad);
+}
+
+.controls {
+  margin-top: 8px;
+  display: flex;
+  gap: 8px;
+}
+
+.rules {
+  margin-top: 18px;
+  max-width: 580px;
+}
+
+@media (max-width: 640px) {
+  .board {
+    max-width: 100%;
+    gap: 8px;
+  }
+
+  .tile {
+    height: 56px;
+  }
+}
