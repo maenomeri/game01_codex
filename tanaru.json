@@ -1,0 +1,7 @@
+{
+    "version": "1.0.0",
+    "name": "Pulse Weave",
+    "description": "流れるエネルギーを交差させず、すべてのコアを点灯せよ。",
+    "tools": ["CodeX", "VSCode"],
+    "tags": ["ゲーム"]
+}
